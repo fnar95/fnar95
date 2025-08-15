@@ -1,0 +1,184 @@
+@keyframes title-neon-glow {
+    0%, 100% {
+        text-shadow: 0 0 5px #fff, 0 0 15px #fff, 0 0 25px #ff00de, 0 0 35px #ff00de, 0 0 45px #ff00de, 0 0 55px #ff00de, 0 0 65px #ff00de;
+        color: #ffc4f7;
+    }
+    50% {
+        text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff00de, 0 0 40px #ff00de, 0 0 50px #ff00de, 0 0 60px #ff00de, 0 0 70px #ff00de;
+        color: #ff94f3;
+    }
+}
+
+@keyframes result-pop {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    80% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+:root {
+    --primary-neon: #00c6ff;
+    --text-color: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #000000;
+    color: var(--text-color);
+    direction: rtl;
+}
+
+.container {
+    width: 95%;
+    max-width: 500px;
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid var(--primary-neon);
+    box-shadow: 0 0 20px var(--primary-neon), inset 0 0 20px var(--primary-neon);
+}
+
+header .logo {
+    max-width: 100px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 15px var(--primary-neon));
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    animation: title-neon-glow 1.5s ease-in-out infinite alternate;
+}
+
+header p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #a0a0a0;
+}
+
+.calculator {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.input-group label {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--primary-neon);
+    text-shadow: 0 0 5px var(--primary-neon);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--primary-neon);
+    border-radius: 10px;
+    background-color: #101010;
+    font-size: 1.2rem;
+    font-family: 'Cairo', sans-serif;
+    text-align: center;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    box-shadow: 0 0 15px var(--primary-neon);
+}
+
+#calculate-btn {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--primary-neon);
+    color: #000;
+    font-size: 1.3rem;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px var(--primary-neon), 0 0 20px var(--primary-neon);
+}
+
+#calculate-btn:hover {
+    transform: translateY(-3px);
+    background-color: #fff;
+    color: var(--primary-neon);
+    box-shadow: 0 0 15px #fff, 0 0 30px #fff, 0 0 45px var(--primary-neon);
+}
+
+.result-area {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    animation: result-pop 0.5s ease-out forwards;
+    opacity: 0;
+    color: var(--text-color);
+}
+
+.result-area h3 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.result-area.underweight h3 { color: #3498db; text-shadow: 0 0 8px #3498db, 0 0 15px #3498db; }
+.result-area.normal h3 { color: #2ecc71; text-shadow: 0 0 8px #2ecc71, 0 0 15px #2ecc71; }
+.result-area.overweight h3 { color: #f1c40f; text-shadow: 0 0 8px #f1c40f, 0 0 15px #f1c40f; }
+.result-area.obese h3 { color: #e74c3c; text-shadow: 0 0 8px #e74c3c, 0 0 15px #e74c3c; }
+
+
+footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+    }
+    header h1 {
+        font-size: 2.2rem;
+    }
+    header p {
+        font-size: 1rem;
+    }
+}
